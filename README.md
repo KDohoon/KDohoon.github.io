@@ -5,7 +5,8 @@ https://kdohoon.github.io/
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 첫 화면: 소개와 논문 목록 |
-| `cv.html` | 이력 |
+| `experience.html` | 이력 |
+| `Dohoon_Kwak_CV.pdf` | 메뉴의 CV를 누르면 열리는 파일. 새 CV로 바꿀 때는 같은 이름으로 덮어씁니다 |
 | `claps.html`, `guide-or-disturb.html`, `vr-snowboard.html` | 논문별 설명 |
 | `style.css` | 색, 글꼴, 간격 |
 | `images/` | 사진과 논문 그림 |
