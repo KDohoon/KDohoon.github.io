@@ -9,7 +9,7 @@
 <meta property="og:title" content="CLAPS · Dohoon Kwak">
 <meta property="og:description" content="CLAPS infers what a person may be thinking in each scene of a VR session and reads it together with signals from their body and behavior to predict social anxiety. UbiComp 2026.">
 <meta property="og:url" content="https://kdohoon.github.io/claps.html">
-<meta property="og:image" content="https://kdohoon.github.io/images/claps-framework-legend.png">
+<meta property="og:image" content="https://kdohoon.github.io/images/share-claps.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
@@ -30,109 +30,122 @@
 
 <main>
   <article>
-  <header class="row title">
-    <p class="venue">UbiComp 2026 <small>Poster</small></p>
-    <div>
-      <h1>CLAPS: A Multi-LLM Framework for Predicting Social Anxiety via <span class="whole">Cognitive-Behavioral</span> Theory of Social Anxiety in VR</h1>
-      <p class="authors"><b>Dohoon Kwak</b>, Dayoung Jeong, Kyungsik Han</p>
-      <p class="links">
-        <a href="https://astlyi.s3.ap-northeast-2.amazonaws.com/2026/20260815080820206-2026_UBICOMP.pdf">PDF</a>
-        <a href="https://doi.org/10.1145/3798063.3837187">DOI</a>
-        <a href="https://github.com/KDohoon/CLAPS">Code</a>
-      </p>
-      <p class="lead">CLAPS infers what a person may be thinking in each scene of a VR session and reads it together with signals from their body and behavior. It predicted social anxiety with a lower error than the six models we compared it with.</p>
-    </div>
+  <header class="title">
+    <p class="venue">UbiComp 2026 <span>· Poster</span></p>
+    <h1>CLAPS: A Multi-LLM Framework for Predicting Social Anxiety via <span class="whole">Cognitive-Behavioral</span> Theory of Social Anxiety in VR</h1>
+    <p class="authors"><b>Dohoon Kwak</b>, Dayoung Jeong, Kyungsik Han</p>
+    <p class="links">
+      <a href="https://astlyi.s3.ap-northeast-2.amazonaws.com/2026/20260815080820206-2026_UBICOMP.pdf">Paper</a>
+      <a href="https://doi.org/10.1145/3798063.3837187">DOI</a>
+      <a href="https://hcc.hanyang.ac.kr/papers/2026/2026_UBICOMP_CLAPS_Slides.pdf">Slides</a>
+      <a href="https://hcc.hanyang.ac.kr/papers/2026/2026_UBICOMP_CLAPS_Poster.pdf">Poster</a>
+      <a href="https://github.com/KDohoon/CLAPS">Code</a>
+    </p>
   </header>
 
-  <figure class="wide">
-    <a href="images/claps-framework-legend.png"><img src="images/claps-framework-legend.png" width="2400" height="921" alt="The CLAPS framework in three parts. A: the Initializer LLM turns a self report and the first scene into an initial mental representation and attentional resources. B: in every scene, the Descriptor, Updater, Appraiser and Generator LLMs lead to a cognitive symptom, which feeds into the next scene. C: a transformer with a scenario path and a scene path reads the symptoms and sensor data and predicts the anxiety level."></a>
-    <figcaption>The CLAPS framework. (A) sets a starting point before the first scene, (B) writes one thought for every scene, and (C) predicts the anxiety score from the thoughts and the sensor data.</figcaption>
-  </figure>
+  <section class="open two middle">
+    <p class="lead">CLAPS infers what a person may be thinking in each scene of a VR session and reads it together with signals from their body and behavior. It predicted social anxiety with a lower error than the six models we compared it with.</p>
+    <a class="video" href="https://youtu.be/O0OmzhWvS3o" data-video="O0OmzhWvS3o"><img src="images/claps-talk.jpg" width="1200" height="675" alt="Title slide of the CLAPS talk"><span>Watch the talk</span></a>
+  </section>
 
-  <section class="row">
+  <section>
     <h2>Problem</h2>
-    <div class="text">
+    <div class="two">
       <p>Exposure therapy treats social anxiety disorder by having people face the situations they avoid. In virtual reality they can do that without the limits of time and place. How anxious they were is usually asked in a questionnaire afterwards, which adds to the burden and depends on memory.</p>
       <p>Models that read sensors avoid the questionnaire but see only part of the picture. The cognitive-behavioral theory of social anxiety describes three kinds of symptoms: physical, behavioral and cognitive. Sensors capture the first two. The cognitive part, what a person thinks, has mostly been left out of earlier models.</p>
     </div>
+    <figure class="plate after slide"><img src="images/claps-symptoms.webp" width="2000" height="619" loading="lazy" alt="Three kinds of symptoms. Physiological: a faster heart rate and sweating. Behavioral: drawing back from a group of people. Cognitive: thoughts such as “I might make a mistake” and “What are they thinking about me?”"></figure>
   </section>
 
-  <section class="row">
+  <section>
     <h2>Method</h2>
-    <div class="text">
+    <div class="two">
       <p>In the theory, people who feel watched form a picture of how they come across, guess what the audience expects, and judge what a bad impression would mean. CLAPS follows the same steps, each with a language model of its own.</p>
-      <h3>(A) Before the first scene</h3>
-      <p>The <b>Initializer</b> reads who is watching and what the person reported before the session: how much they care about the impression they make, and how far they expect to succeed. It describes how they see themselves and what they pay attention to.</p>
-      <h3>(B) In every scene</h3>
-      <dl class="pairs">
-        <dt>Descriptor</dt><dd>Puts the changes in the sensor data into words, because language models are poor at reading long rows of numbers.</dd>
-        <dt>Updater</dt><dd>Takes those words, the last thought and what is happening now, and updates how the person sees themselves and what they think the audience expects.</dd>
-        <dt>Appraiser</dt><dd>Weighs one against the other to judge how likely a bad impression is and how bad it would be.</dd>
-        <dt>Generator</dt><dd>Writes the thought that follows from that judgment. The paper calls it a cognitive symptom.</dd>
-      </dl>
-      <h3>(C) From thoughts to a score</h3>
-      <p>A transformer reads the thoughts and the signals together along two paths. The <b>scene path</b> pairs each thought with the signals from the same scene and follows how one scene leads to the next. The <b>scenario path</b> reads the whole session at once. The predicted score comes from both.</p>
+      <p>It writes one thought for every scene, so that each thought can be matched with the signals recorded at the same moment. The two are then read together to predict how anxious the person felt.</p>
     </div>
-  </section>
+    <figure class="plate after slide"><img src="images/claps-overview.webp" width="2400" height="673" loading="lazy" alt="Three VR scenes with the thought a person has in each one, above their body and movement signals. Both are aligned and used to predict an anxiety score."></figure>
 
-  <section class="row">
-    <h2>Study</h2>
-    <div class="text">
-      <dl class="pairs">
-        <dt>Data</dt><dd><a href="https://doi.org/10.1145/3686977">A public dataset</a> of 32 people in VR</dd>
-        <dt>Scenarios</dt><dd>A self-introduction and a job interview</dd>
-        <dt>Signals</dt><dd>30 measures of the body, head movement and eyes, such as skin conductance and heart rate variability</dd>
-        <dt>Prediction</dt><dd>Nine items of the Post-Event Processing Questionnaire (PEPQ-R), each on a 7-point scale</dd>
-        <dt>Language models</dt><dd>GPT-4o mini for all five. KURE-v1 encodes the thoughts for the transformer.</dd>
-        <dt>Test</dt><dd>8-fold cross-validation. Each round tested the model on four people it had not been trained on.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="row">
-    <h2>Results</h2>
-    <div>
-      <div class="text">
-        <ul class="dots">
-          <li>CLAPS was <b>off by 1.27 points on average</b>. The difference from the other six models was significant on both measures, except for DepGuard, where it was significant on RMSE only.</li>
-          <li><b>Pairing scene by scene helps.</b> Without the scene path, the error was significantly higher.</li>
-          <li><b>The thoughts help, with less certainty.</b> Taking them out raised the error even more, but this difference was not statistically significant.</li>
-        </ul>
+    <figure class="plate after whole-figure"><a href="images/share-claps.jpg"><img src="images/claps-framework-legend.png" width="2400" height="921" loading="lazy" alt="The CLAPS framework in three parts. A: the Initializer LLM turns a self-report and the first scene into an initial mental representation and attentional resources. B: in every scene, the Descriptor, Updater, Appraiser and Generator LLMs lead to a cognitive symptom, which feeds into the next scene. C: a transformer with a scenario path and a scene path reads the symptoms and sensor data and predicts the anxiety level."></a></figure>
+    <div class="parts">
+      <div>
+        <h3>A. Before the first scene</h3>
+        <img class="part-figure" src="images/claps-step-a.webp" width="716" height="1075" loading="lazy" alt="">
+        <p>The <b>Initializer</b> reads who is watching and what the person reported before the session: how much they care about the impression they make, and how far they expect to succeed. It describes how they see themselves and what they pay attention to.</p>
       </div>
-      <table class="chart">
-        <thead><tr><th><span class="sr">Model</span></th><th>MAE</th><th>RMSE</th></tr></thead>
-        <tbody>
-          <tr class="mine"><th>CLAPS</th><td><span class="bar" style="--v:1.268">1.268</span></td><td><span class="bar" style="--v:1.558">1.558</span></td></tr>
-          <tr><th>CLAPS without the scene path</th><td><span class="bar" style="--v:1.344">1.344</span></td><td><span class="bar" style="--v:1.619">1.619</span></td></tr>
-          <tr><th>CLAPS without the thoughts</th><td><span class="bar" style="--v:1.369">1.369</span></td><td><span class="bar" style="--v:1.664">1.664</span></td></tr>
-          <tr><th>DepGuard</th><td><span class="bar" style="--v:1.384">1.384</span></td><td><span class="bar" style="--v:1.728">1.728</span></td></tr>
-          <tr><th>SAFER</th><td><span class="bar" style="--v:1.459">1.459</span></td><td><span class="bar" style="--v:1.769">1.769</span></td></tr>
-          <tr><th>Health-LLM</th><td><span class="bar" style="--v:1.564">1.564</span></td><td><span class="bar" style="--v:1.995">1.995</span></td></tr>
-          <tr><th>XGBoost</th><td><span class="bar" style="--v:1.703">1.703</span></td><td><span class="bar" style="--v:2.235">2.235</span></td></tr>
-          <tr><th>LightGBM</th><td><span class="bar" style="--v:1.731">1.731</span></td><td><span class="bar" style="--v:2.228">2.228</span></td></tr>
-          <tr><th>Random Forest</th><td><span class="bar" style="--v:1.745">1.745</span></td><td><span class="bar" style="--v:2.300">2.300</span></td></tr>
-        </tbody>
-      </table>
-      <p class="note">Error in points on the 7-point scale. Shorter is better.</p>
+      <div>
+        <h3>B. In every scene</h3>
+        <div class="slide"><img class="part-figure" src="images/claps-step-b.webp" width="1694" height="1075" loading="lazy" alt=""></div>
+        <dl class="roles">
+          <div><dt>Descriptor</dt><dd>Puts the changes in the sensor data into words, because language models are poor at reading long rows of numbers.</dd></div>
+          <div><dt>Updater</dt><dd>Takes those words, the last thought and what is happening now, and updates how the person sees themselves and what they think the audience expects.</dd></div>
+          <div><dt>Appraiser</dt><dd>Weighs one against the other to judge how likely a bad impression is and how bad it would be.</dd></div>
+          <div><dt>Generator</dt><dd>Writes the thought that follows from that judgment. The paper calls it a cognitive symptom.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>C. From thoughts to a score</h3>
+        <img class="part-figure" src="images/claps-step-c.webp" width="814" height="1105" loading="lazy" alt="">
+        <p>A transformer reads the thoughts and the signals along two paths. The <b>scene path</b> pairs each thought with the signals from the same scene and follows how one scene leads to the next. The <b>scenario path</b> reads the whole session at once.</p>
+      </div>
     </div>
   </section>
 
-  <section class="row">
-    <h2>Limits</h2>
-    <div class="text">
+  <section>
+    <h2>Study</h2>
+    <div class="two">
+      <figure class="fig"><img src="images/claps-vr-introduction.jpg" width="1280" height="579" loading="lazy" alt="A VR meeting room with two people sitting across the table"><figcaption><b>Self-introduction.</b> The prompt says “Please introduce yourself.”</figcaption></figure>
+      <figure class="fig"><img src="images/claps-vr-interview.jpg" width="1280" height="579" loading="lazy" alt="A VR interview room with two interviewers behind a desk"><figcaption><b>Job interview.</b> The prompt says “Please turn down the offer to move to another department.”</figcaption></figure>
+    </div>
+    <dl class="pairs after">
+      <dt>Data</dt><dd><a href="https://doi.org/10.1145/3686977">A public dataset</a> of 32 people, recorded in these two VR scenarios</dd>
+      <dt>Signals</dt><dd>30 measures of the body, head movement and eyes, such as skin conductance and heart rate variability</dd>
+      <dt>Prediction</dt><dd>Nine items of the Post-Event Processing Questionnaire (PEPQ-R), each on a 7-point scale</dd>
+      <dt>Language models</dt><dd>GPT-4o mini for all five. KURE-v1 encodes the thoughts for the transformer.</dd>
+      <dt>Test</dt><dd>8-fold cross-validation. Each round tested the model on four people it had not been trained on.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Results</h2>
+    <div class="results">
+      <div>
+        <table class="chart">
+          <thead><tr><th><span class="sr">Model</span></th><th>MAE</th><th>RMSE</th></tr></thead>
+          <tbody>
+            <tr class="mine"><th>CLAPS</th><td><span class="bar" style="--v:1.268">1.268</span></td><td><span class="bar" style="--v:1.558">1.558</span></td></tr>
+            <tr class="part"><th>without scene path</th><td><span class="bar" style="--v:1.344">1.344</span></td><td><span class="bar" style="--v:1.619">1.619</span></td></tr>
+            <tr class="part"><th>without thoughts</th><td><span class="bar" style="--v:1.369">1.369</span></td><td><span class="bar" style="--v:1.664">1.664</span></td></tr>
+            <tr><th>DepGuard</th><td><span class="bar" style="--v:1.384">1.384</span></td><td><span class="bar" style="--v:1.728">1.728</span></td></tr>
+            <tr><th>SAFER</th><td><span class="bar" style="--v:1.459">1.459</span></td><td><span class="bar" style="--v:1.769">1.769</span></td></tr>
+            <tr><th>Health-LLM</th><td><span class="bar" style="--v:1.564">1.564</span></td><td><span class="bar" style="--v:1.995">1.995</span></td></tr>
+            <tr><th>XGBoost</th><td><span class="bar" style="--v:1.703">1.703</span></td><td><span class="bar" style="--v:2.235">2.235</span></td></tr>
+            <tr><th>LightGBM</th><td><span class="bar" style="--v:1.731">1.731</span></td><td><span class="bar" style="--v:2.228">2.228</span></td></tr>
+            <tr><th>Random Forest</th><td><span class="bar" style="--v:1.745">1.745</span></td><td><span class="bar" style="--v:2.300">2.300</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Error in points on the 7-point scale. Shorter is better.</p>
+      </div>
       <ul class="dots">
-        <li><b>It needs written input.</b> CLAPS depends on self-reports and on a description of every scene. Vision-language models could write those descriptions from what happens in VR.</li>
-        <li><b>It is built for social anxiety.</b> Other conditions work differently. In depression, for example, people tend to blame themselves, so the steps would have to change.</li>
-        <li><b>The thoughts are inferred.</b> Experts still need to assess them, and they need to be compared with what people were really thinking.</li>
+        <li>CLAPS was <b>off by 1.27 points on average</b>. The difference from the other six models was significant on both measures, except for DepGuard, where it was significant on RMSE only.</li>
+        <li><b>Pairing scene by scene helps.</b> Without the scene path, the error was significantly higher.</li>
+        <li><b>The thoughts help, with less certainty.</b> Taking them out raised the error even more, but this difference was not statistically significant.</li>
       </ul>
     </div>
   </section>
 
-  <section class="row">
+  <section>
+    <h2>Limits</h2>
+    <div class="three">
+      <div><h3>It needs written input</h3><p>CLAPS depends on self-reports and on a description of every scene. Vision-language models could write those descriptions from what happens in VR.</p></div>
+      <div><h3>It is built for social anxiety</h3><p>Other conditions work differently. In depression, for example, people tend to blame themselves, so the steps would have to change.</p></div>
+      <div><h3>The thoughts are inferred</h3><p>Experts still need to assess them, and they need to be compared with what people were really thinking.</p></div>
+    </div>
+  </section>
+
+  <section>
     <h2>Citation</h2>
-    <div class="text">
-      <p>Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp Companion ’26), October 11–15, 2026, Shanghai, China, pp. 274–278.</p>
-      <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{kwak2026claps,
+    <p>Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp Companion ’26), October 11–15, 2026, Shanghai, China, pp. 274–278.</p>
+    <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{kwak2026claps,
   title     = {{CLAPS}: A Multi-{LLM} Framework for Predicting Social Anxiety via Cognitive-Behavioral Theory of Social Anxiety in {VR}},
   author    = {Kwak, Dohoon and Jeong, Dayoung and Han, Kyungsik},
   booktitle = {Companion of the 2026 ACM International Joint Conference on Pervasive and Ubiquitous Computing},
@@ -140,7 +153,6 @@
   year      = {2026},
   doi       = {10.1145/3798063.3837187}
 }</pre></div>
-    </div>
   </section>
   </article>
 </main>

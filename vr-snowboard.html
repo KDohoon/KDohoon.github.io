@@ -9,7 +9,7 @@
 <meta property="og:title" content="VR snowboard balancing · Dohoon Kwak">
 <meta property="og:description" content="Where on the body should a vibration tell you that you are losing your balance on a virtual snowboard? VRST 2024.">
 <meta property="og:url" content="https://kdohoon.github.io/vr-snowboard.html">
-<meta property="og:image" content="https://kdohoon.github.io/images/share.jpg">
+<meta property="og:image" content="https://kdohoon.github.io/images/share-snowboard.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
@@ -30,58 +30,45 @@
 
 <main>
   <article>
-  <header class="row title">
-    <p class="venue">VRST 2024 <small>Poster</small></p>
-    <div>
-      <h1>A Comparison between Vibrotactile <span class="whole">Error-correction</span> Feedback on Upper and Lower Body in the VR Snowboard Balancing Task</h1>
-      <p class="authors">Jaewan Lim, Jiyoung Park, <b>Dohoon Kwak</b>, Yongjae Yoo</p>
-      <p class="links"><a href="https://doi.org/10.1145/3641825.3689509">DOI</a></p>
-      <p class="lead">A vibration can tell you that you are losing your balance on a virtual snowboard. In our first results, it helped people more on the torso than at the ankles.</p>
-    </div>
+  <header class="title">
+    <p class="venue">VRST 2024 <span>· Poster</span></p>
+    <h1>A Comparison between Vibrotactile <span class="whole">Error-correction</span> Feedback on Upper and Lower Body in the VR Snowboard Balancing Task</h1>
+    <p class="authors">Jaewan Lim, Jiyoung Park, <b>Dohoon Kwak</b>, Yongjae Yoo</p>
+    <p class="links"><a href="https://doi.org/10.1145/3641825.3689509">DOI</a></p>
   </header>
 
-  <section class="row">
-    <h2>Question</h2>
-    <div class="text">
+  <section class="open two middle">
+    <div>
+      <p class="lead">A vibration can tell you that you are losing your balance on a virtual snowboard. In our first results, it helped people more on the torso than at the ankles.</p>
       <p>In virtual reality, vibration on the body can help people correct their balance. This study asks where on the body it should be.</p>
     </div>
+    <figure class="fig"><img src="images/snowboard.webp" width="1600" height="900" alt="Pressure under both feet on a snowboard. The center of pressure drifts out of the balanced area between them."><span class="tag blue pressure">Center of pressure</span><span class="tag area">Balanced area</span></figure>
   </section>
 
-  <section class="row">
+  <section>
     <h2>System</h2>
-    <div class="text">
-      <p>We built a virtual snowboarding system that senses how people stand and answers through wearable haptic devices, all in real time.</p>
-      <ol>
-        <li><b>Pressure under the feet.</b> Sensor arrays on the insoles measure how the rider’s weight is spread.</li>
-        <li><b>Center of pressure.</b> From this the system works out the point where the weight is centered. It moves as the rider tips.</li>
-        <li><b>A cue to correct it.</b> When the balance needs correcting, the wearable devices vibrate.</li>
-      </ol>
+    <p class="narrow">We built a virtual snowboarding system that senses how people stand and answers through wearable haptic devices, all in real time.</p>
+    <ol class="flow shown after">
+      <li><img src="images/snowboard-pressure.webp" width="960" height="640" loading="lazy" alt="A map of the pressure under one foot, highest at the ball of the foot and the heel"><h3>Pressure under the feet</h3><p>Sensor arrays on the insoles measure how the rider’s weight is spread.</p></li>
+      <li><img src="images/snowboard-center.webp" width="960" height="640" loading="lazy" alt="Between the feet, a line runs out of a dashed oval and ends in a blue dot"><h3>Center of pressure</h3><p>From this the system works out the point where the weight is centered. It moves as the rider tips.</p></li>
+      <li><img src="images/snowboard-vibration.webp" width="960" height="640" loading="lazy" alt="Three short bursts of vibration"><h3>A cue to correct it</h3><p>When the balance needs correcting, the wearable devices vibrate.</p></li>
+    </ol>
+    <p class="note">The pictures are illustrations, not measured data.</p>
+  </section>
+
+  <section>
+    <h2>Study and results</h2>
+    <p class="narrow">Each person got only one kind of feedback, so we compared two groups. These results are initial.</p>
+    <div class="two groups after">
+      <div class="train"><h3>Upper body</h3><p>Vibration on the torso</p><p><b>Balance improved more in this group</b></p></div>
+      <div><h3>Lower body</h3><p>Vibration at the ankles</p></div>
     </div>
   </section>
 
-  <section class="row">
-    <h2>Study</h2>
-    <div class="text">
-      <p>Each person got only one kind of feedback, so we compared two groups.</p>
-      <dl class="pairs">
-        <dt>Upper body</dt><dd>Vibration on the torso</dd>
-        <dt>Lower body</dt><dd>Vibration at the ankles</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="row">
-    <h2>Results</h2>
-    <div class="text">
-      <p>People’s balance improved more with vibration on the torso. These results are initial.</p>
-    </div>
-  </section>
-
-  <section class="row">
+  <section>
     <h2>Citation</h2>
-    <div class="text">
-      <p>30th ACM Symposium on Virtual Reality Software and Technology (VRST ’24), October 2024, Trier, Germany.</p>
-      <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{lim2024comparison,
+    <p>30th ACM Symposium on Virtual Reality Software and Technology (VRST ’24), October 2024, Trier, Germany.</p>
+    <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{lim2024comparison,
   title     = {A Comparison between Vibrotactile Error-correction Feedback on Upper and Lower Body in the {VR} Snowboard Balancing Task},
   author    = {Lim, Jaewan and Park, Jiyoung and Kwak, Dohoon and Yoo, Yongjae},
   booktitle = {30th ACM Symposium on Virtual Reality Software and Technology},
@@ -89,7 +76,6 @@
   year      = {2024},
   doi       = {10.1145/3641825.3689509}
 }</pre></div>
-    </div>
   </section>
   </article>
 </main>

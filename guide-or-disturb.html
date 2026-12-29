@@ -9,7 +9,7 @@
 <meta property="og:title" content="To Guide or to Disturb · Dohoon Kwak">
 <meta property="og:description" content="A comparison of force feedback that guides, disturbs or does both while people learn engraving in VR. IUI 2025.">
 <meta property="og:url" content="https://kdohoon.github.io/guide-or-disturb.html">
-<meta property="og:image" content="https://kdohoon.github.io/images/share.jpg">
+<meta property="og:image" content="https://kdohoon.github.io/images/share-guide.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
@@ -30,82 +30,70 @@
 
 <main>
   <article>
-  <header class="row title">
+  <header class="title">
     <p class="venue">IUI 2025</p>
-    <div>
-      <h1>To Guide or to Disturb – How to Teach Dexterous Skills Using AI?</h1>
-      <p class="authors">Jiyoung Park, <b>Dohoon Kwak</b>, Jaewan Lim, Taeyoon Lee, Seunggyeom Kim, Yongjae Yoo</p>
-      <p class="links"><a href="https://doi.org/10.1145/3708359.3712097">DOI</a></p>
-      <p class="lead">Force that guides the hand helped people learn to engrave quickly, but the skill did not last. A mix of guiding and resisting took longer to work, and what they learned stayed with them longer.</p>
-    </div>
+    <h1>To Guide or to Disturb – How to Teach Dexterous Skills Using AI?</h1>
+    <p class="authors">Jiyoung Park, <b>Dohoon Kwak</b>, Jaewan Lim, Taeyoon Lee, Seunggyeom Kim, Yongjae Yoo</p>
+    <p class="links"><a href="https://doi.org/10.1145/3708359.3712097">DOI</a></p>
   </header>
 
-  <section class="row">
-    <h2>Question</h2>
-    <div class="text">
+  <section class="open two middle">
+    <div>
+      <p class="lead">Force that guides the hand helped people learn to engrave quickly, but the skill did not last. A mix of guiding and resisting took longer to work, and what they learned stayed with them longer.</p>
       <p>Learning a skill with your hands means putting together what you see, hear and feel. An AI tutor that can move the tool has a choice. It can help the hand along, or it can push back and make the task harder. We asked which one teaches better.</p>
     </div>
+    <figure class="fig"><img src="images/guide.webp" width="1600" height="900" alt="A tool carving a line into a rubber sheet. One arrow pushes it forward along the line, the other pushes it back."><span class="tag blue guidance">Guidance</span><span class="tag orange disturbance">Disturbance</span></figure>
   </section>
 
-  <section class="row">
+  <section>
     <h2>System</h2>
-    <div class="text">
-      <p>Engraving was the first skill we tried. We built it in a virtual environment that people see, hear and feel. A desktop force-feedback device takes the place of the engraving tool, and lets people feel how its tip moves and how much force it takes.</p>
-      <ol>
-        <li><b>Learning from experts.</b> We recorded the motion and force of experts as they engraved.</li>
-        <li><b>Reading the hand.</b> From those recordings, an LSTM model learned to tell what the user is doing and what state the tool tip is in.</li>
-        <li><b>Answering with force.</b> While someone practices, the device adds a force of its own to the tool.</li>
-      </ol>
-    </div>
+    <p class="narrow">Engraving was the first skill we tried. We built it in a virtual environment that people see, hear and feel. A desktop force-feedback device takes the place of the engraving tool, and lets people feel how its tip moves and how much force it takes.</p>
+    <ol class="flow after">
+      <li><h3>Learning from experts</h3><p>We recorded the motion and force of experts as they engraved.</p></li>
+      <li><h3>Reading the hand</h3><p>From those recordings, an LSTM model learned to tell what the user is doing and what state the tool tip is in.</p></li>
+      <li><h3>Answering with force</h3><p>While someone practices, the device adds a force of its own to the tool.</p></li>
+    </ol>
   </section>
 
-  <section class="row">
+  <section>
     <h2>Three strategies</h2>
-    <div class="text">
-      <dl class="pairs">
-        <dt>Guidance</dt><dd>The force helps the user make the movement.</dd>
-        <dt>Disturbance</dt><dd>The force works against the user’s movement.</dd>
-        <dt>Hybrid assistance</dt><dd>The force switches between the two, depending on how well the user is doing.</dd>
-      </dl>
+    <div class="three cards">
+      <div><img src="images/guide-guidance.webp" width="960" height="640" loading="lazy" alt="An arrow pushes the tool forward along the line"><h3>Guidance</h3><p>The force helps the user make the movement.</p></div>
+      <div><img src="images/guide-disturbance.webp" width="960" height="640" loading="lazy" alt="An arrow pushes the tool back"><h3>Disturbance</h3><p>The force works against the user’s movement.</p></div>
+      <div><img src="images/guide-hybrid.webp" width="960" height="640" loading="lazy" alt="Two arrows push the tool forward and back"><h3>Hybrid assistance</h3><p>The force switches between the two, depending on how well the user is doing.</p></div>
     </div>
   </section>
 
-  <section class="row">
+  <section>
     <h2>Study</h2>
-    <div class="text">
-      <p>Everyone went through seven sessions. The retention tests show how much of the skill stayed after training.</p>
-      <table class="grid">
-        <thead><tr><th>Session</th><th>What happened</th></tr></thead>
-        <tbody>
-          <tr><th>1</th><td>Pre-test</td></tr>
-          <tr><th>2 – 4</th><td>Training</td></tr>
-          <tr><th>5</th><td>Retention test right after training</td></tr>
-          <tr><th>6 – 7</th><td>Delayed retention tests</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p class="narrow">The study had seven sessions. The retention tests show how much of the skill stayed after training.</p>
+    <ol class="sessions after">
+      <li><b>Session 1</b>Pre-test</li>
+      <li class="n3 train"><b>Sessions 2–4</b>Training</li>
+      <li class="keep"><b>Session 5</b>Retention test</li>
+      <li class="n2 keep"><b>Sessions 6–7</b>Delayed retention tests</li>
+    </ol>
   </section>
 
-  <section class="row">
+  <section>
     <h2>Results</h2>
-    <div class="text">
-      <table class="grid">
-        <thead><tr><th></th><th>During training</th><th>In the retention tests</th></tr></thead>
-        <tbody>
-          <tr><th>Guidance</th><td>Improved quickly</td><td>Lost what they had learned</td></tr>
-          <tr><th>Hybrid assistance</th><td>Improved the slowest</td><td>Kept it longer, and did better in the delayed tests</td></tr>
-        </tbody>
-      </table>
+    <table class="grid">
+      <thead><tr><th><span class="sr">Strategy</span></th><th class="train">During training</th><th class="keep">In the retention tests</th></tr></thead>
+      <tbody>
+        <tr><th>Guidance</th><td class="train">Improved quickly</td><td class="keep">Lost what they had learned</td></tr>
+        <tr><th>Hybrid assistance</th><td class="train">Improved the slowest</td><td class="keep">Kept it longer, and did better in the delayed tests</td></tr>
+      </tbody>
+    </table>
+    <div class="two after">
       <p>This fits what is known as the guidance hypothesis: people come to rely on help that is always there, and struggle once it is taken away.</p>
       <p>For an AI tutor, that makes timing part of the job. It has to work out when to help and when to hold back.</p>
     </div>
   </section>
 
-  <section class="row">
+  <section>
     <h2>Citation</h2>
-    <div class="text">
-      <p>Proceedings of the 30th International Conference on Intelligent User Interfaces (IUI ’25), March 2025, Cagliari, Italy, pp. 1458–1469.</p>
-      <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{park2025guide,
+    <p>Proceedings of the 30th International Conference on Intelligent User Interfaces (IUI ’25), March 2025, Cagliari, Italy, pp. 1458–1469.</p>
+    <div class="bib"><p>BibTeX <button type="button">Copy</button></p><pre tabindex="0">@inproceedings{park2025guide,
   title     = {To Guide or to Disturb -- How to Teach Dexterous Skills Using {AI}?},
   author    = {Park, Jiyoung and Kwak, Dohoon and Lim, Jaewan and Lee, Taeyoon and Kim, Seunggyeom and Yoo, Yongjae},
   booktitle = {Proceedings of the 30th International Conference on Intelligent User Interfaces},
@@ -113,7 +101,6 @@
   year      = {2025},
   doi       = {10.1145/3708359.3712097}
 }</pre></div>
-    </div>
   </section>
   </article>
 </main>
