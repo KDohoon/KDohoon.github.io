@@ -160,11 +160,9 @@ figcaption { margin-top: 9px; font-size: 14.5px; line-height: 1.55; color: var(-
   .wide { margin-inline: 0 !important; }
   .desk { display: none; }
   .phone { display: block; }
-  .slide { overflow-x: auto; margin-right: -20px !important; }
-  .slide img { width: 780px; max-width: none; }
   .step { margin: 12px 0; }
-  .step img { width: 100%; max-width: 300px; }
-  .step.slide img { width: 640px; max-width: none; }
+  .step img { width: 100%; max-width: 300px; margin: 0 auto; }
+  .step.slide img { max-width: none; }
   .pair, .talk { grid-template-columns: minmax(0, 1fr); }
   .video span { left: 10px; top: 10px; padding: 3px 11px; font-size: 13.5px; }
   .facts { display: block; }
@@ -191,11 +189,18 @@ figcaption { margin-top: 9px; font-size: 14.5px; line-height: 1.55; color: var(-
   .intro [lang=ko] { display: block; margin: 2px 0 0; font-size: 17px; }
   .intro h1 ~ * { grid-column: 1 / -1; }
   .intro h1 + p { margin-top: 22px; }
+  .paper { grid-template-columns: 152px minmax(0, 1fr); column-gap: 20px; }
+}
+@media (max-width: 480px) {
   .contact li:first-child { flex-basis: 100%; }
-  .paper { display: block; }
-  .paper .thumb { display: block; margin-bottom: 14px; }
   .items li { display: block; }
   .items .when { display: block; text-align: left; }
+  /* 넓은 그림은 옆으로 밀어서 봅니다 */
+  .slide { overflow-x: auto; margin-right: -20px !important; }
+  .slide img { width: 780px; max-width: none; }
+  .step.slide img { width: 640px; }
+  .paper { display: block; }
+  .paper .thumb { display: block; margin-bottom: 14px; }
 }
 /* 손가락으로 누르는 화면에서는 누르는 자리를 넓힙니다 */
 @media (pointer: coarse) {
