@@ -17,65 +17,56 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
 
-<header class="top">
-  <h1 class="name">Dohoon Kwak <span lang="ko">곽도훈</span></h1>
+<header class="top"><div>
+  <a class="name" href="index.html">Dohoon Kwak</a>
   <nav>
     <a href="#publications">Publications</a>
     <a href="experience.html">Experience</a>
     <a href="Dohoon_Kwak_CV.pdf" target="_blank" rel="noopener">CV</a>
   </nav>
-</header>
+</div></header>
 
-<main>
+<main class="page">
   <section class="intro">
-    <img class="portrait" src="images/photo.jpg" width="413" height="531" alt="Portrait of Dohoon Kwak">
-    <div class="bio">
-      <p class="lead">I am an M.S. student in Data Science at Hanyang University, advised by Prof. Kyungsik Han in the <a href="https://hcc.hanyang.ac.kr/">Human-Centered Computing Laboratory</a>.</p>
-      <p>I work on <b>human-AI interaction</b> and <b>virtual reality</b>, with a focus on <b>user modeling</b>: understanding and predicting what people think and feel from multimodal data, using large language models.</p>
-      <p>Much of what a person goes through never shows up in the data. A sensor picks up a faster heartbeat or a look away, but not the thought behind it. In my recent work, language models infer those thoughts, guided by psychological theory, and a prediction model reads them together with the signals.</p>
-      <p>I have also studied how force and vibration can help people learn physical skills in VR.</p>
-      <p>Outside research, I travel and keep a diary of it on Instagram.</p>
-      <p class="links">
-        <a href="mailto:dohoonkwak@hanyang.ac.kr">dohoonkwak@hanyang.ac.kr</a>
-        <a href="https://github.com/KDohoon">GitHub</a>
-        <a href="https://www.instagram.com/miun__duck/">Instagram</a>
-      </p>
+    <img src="images/photo.jpg" width="413" height="531" alt="Portrait of Dohoon Kwak">
+    <div>
+      <h1>Dohoon Kwak <span lang="ko">곽도훈</span></h1>
+      <p>I am an M.S. student in Data Science at Hanyang University, advised by Prof. Kyungsik Han in the <a href="https://hcc.hanyang.ac.kr/"><span class="whole">Human-Centered</span> Computing Laboratory</a>.</p>
+      <p>I work on <b>human-AI interaction</b> and <b>virtual reality</b>, with a focus on <b>user modeling</b>: understanding and predicting people’s cognitive and affective states from multimodal data, using large language models.</p>
+      <p>My recent work, <a href="claps.html">CLAPS</a>, uses language models to infer what a person may be thinking in each scene of a VR session, and combines those thoughts with signals from the body and behavior to predict social anxiety. Before that, I studied haptic feedback for physical skills in VR: force for <a href="guide-or-disturb.html">engraving</a> and vibration for <a href="vr-snowboard.html">balancing on a snowboard</a>.</p>
+      <p>Outside of research, I travel and keep a diary of it on Instagram.</p>
+      <ul class="contact">
+        <li><a href="mailto:dohoonkwak@hanyang.ac.kr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>dohoonkwak@hanyang.ac.kr</a></li>
+        <li><a href="https://github.com/KDohoon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a></li>
+        <li><a href="https://www.instagram.com/miun__duck/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram</a></li>
+      </ul>
     </div>
   </section>
 
   <section class="news">
-    <div>
-      <h2>News</h2>
-      <ul>
-        <li><time datetime="2026-10">Oct 2026</time><p>Presented <a href="claps.html">CLAPS</a> at UbiComp 2026 in Shanghai, China.</p></li>
-        <li><time datetime="2026-06">Jun 2026</time><p>Received the Best Paper Award at KCC 2026 in Jeju, Korea.</p></li>
-        <li><time datetime="2026-03">Mar 2026</time><p>Started my master’s in Data Science at Hanyang University.</p></li>
-        <li><time datetime="2025-03">Mar 2025</time><p>Our paper on <a href="guide-or-disturb.html">teaching skills with AI</a> was presented at IUI 2025 in Cagliari, Italy.</p></li>
-        <li><time datetime="2025-01">Jan 2025</time><p>Joined the Human-Centered Computing Laboratory.</p></li>
-        <li><time datetime="2024-10">Oct 2024</time><p>Our <a href="vr-snowboard.html">VR snowboard study</a> was presented at VRST 2024 in Trier, Germany.</p></li>
-      </ul>
-    </div>
-    <figure>
-      <img src="images/ubicomp-2026.jpg" width="600" height="578" alt="Dohoon Kwak in front of the CLAPS poster at UbiComp 2026">
-    </figure>
+    <h2>News</h2>
+    <ul>
+      <li><time datetime="2026-10">Oct 2026</time><p>Presented <a href="claps.html">CLAPS</a> at UbiComp 2026 in Shanghai, China.</p></li>
+      <li><time datetime="2026-06">Jun 2026</time><p>Received the Best Paper Award at KCC 2026 in Jeju, Korea.</p></li>
+      <li><time datetime="2026-03">Mar 2026</time><p>Started my M.S. in Data Science at Hanyang University.</p></li>
+      <li><time datetime="2025-03">Mar 2025</time><p><a href="guide-or-disturb.html">To Guide or to Disturb</a> was presented at IUI 2025 in Cagliari, Italy.</p></li>
+      <li><time datetime="2025-01">Jan 2025</time><p>Joined the Human-Centered Computing Laboratory as an undergraduate researcher.</p></li>
+      <li><time datetime="2024-10">Oct 2024</time><p>Our <a href="vr-snowboard.html">VR snowboard study</a> was presented at VRST 2024 in Trier, Germany.</p></li>
+    </ul>
   </section>
 
   <section class="pubs" id="publications">
     <h2>Publications</h2>
 
-    <article class="paper big">
-      <a class="fig" href="claps.html"><img src="images/claps-overview.webp" width="2400" height="673" alt="Three VR scenes with the thought a person has in each one, above their body and movement signals. Both are aligned and used to predict an anxiety score."></a>
+    <article class="paper">
+      <a class="thumb" href="claps.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-claps.jpg" width="660" height="414" alt=""></a>
       <div>
-        <p class="venue">UbiComp 2026 <span>· Poster</span></p>
-        <h3><a href="claps.html">CLAPS: A Multi-LLM Framework for Predicting Social Anxiety via <span class="whole">Cognitive-Behavioral</span> Theory of Social Anxiety in VR</a></h3>
+        <h3><a href="claps.html">CLAPS: A Multi-LLM Framework for Predicting Social Anxiety via Cognitive-Behavioral Theory of Social Anxiety in VR</a></h3>
         <p class="authors"><b>Dohoon Kwak</b>, Dayoung Jeong, Kyungsik Han</p>
-      </div>
-      <div>
-        <p class="gist">CLAPS infers what a person may be thinking in each scene of a VR session and reads it together with signals from their body and behavior. It predicted social anxiety with a lower error than the six models we compared it with.</p>
+        <p class="venue"><b>UbiComp 2026</b> Poster</p>
         <p class="links">
-          <a class="main" href="claps.html" aria-label="Read more about CLAPS">Read more</a>
+          <a href="claps.html">Project page</a>
           <a href="https://astlyi.s3.ap-northeast-2.amazonaws.com/2026/20260815080820206-2026_UBICOMP.pdf">Paper</a>
           <a href="https://doi.org/10.1145/3798063.3837187">DOI</a>
           <a href="https://hcc.hanyang.ac.kr/papers/2026/2026_UBICOMP_CLAPS_Slides.pdf">Slides</a>
@@ -87,35 +78,33 @@
     </article>
 
     <article class="paper">
-      <a class="fig" href="guide-or-disturb.html"><img src="images/guide.webp" width="1600" height="900" alt="A tool carving a line into a rubber sheet. One arrow pushes it forward along the line, the other pushes it back."><span class="tag blue guidance">Guidance</span><span class="tag orange disturbance">Disturbance</span></a>
-      <p class="venue">IUI 2025</p>
-      <h3><a href="guide-or-disturb.html">To Guide or to Disturb – How to Teach Dexterous Skills Using AI?</a></h3>
-      <p class="authors">Jiyoung Park, <b>Dohoon Kwak</b>, Jaewan Lim, Taeyoon Lee, Seunggyeom Kim, Yongjae Yoo</p>
-      <p class="gist">Force that guides the hand helped people learn to engrave quickly, but the skill did not last. A mix of guiding and resisting took longer to work, and what they learned stayed with them longer.</p>
-      <p class="links">
-        <a class="main" href="guide-or-disturb.html" aria-label="Read more about To Guide or to Disturb">Read more</a>
-        <a href="https://doi.org/10.1145/3708359.3712097">DOI</a>
-      </p>
+      <a class="thumb" href="guide-or-disturb.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-guide.svg" width="220" height="138" alt=""></a>
+      <div>
+        <h3><a href="guide-or-disturb.html">To Guide or to Disturb – How to Teach Dexterous Skills Using AI?</a></h3>
+        <p class="authors">Jiyoung Park, <b>Dohoon Kwak</b>, Jaewan Lim, Taeyoon Lee, Seunggyeom Kim, Yongjae Yoo</p>
+        <p class="venue"><b>IUI 2025</b></p>
+        <p class="links">
+          <a href="guide-or-disturb.html">Project page</a>
+          <a href="https://doi.org/10.1145/3708359.3712097">DOI</a>
+        </p>
+      </div>
     </article>
 
     <article class="paper">
-      <a class="fig" href="vr-snowboard.html"><img src="images/snowboard.webp" width="1600" height="900" alt="Pressure under both feet on a snowboard. The center of pressure drifts out of the balanced area between them."><span class="tag blue pressure">Center of pressure</span><span class="tag area">Balanced area</span></a>
-      <p class="venue">VRST 2024 <span>· Poster</span></p>
-      <h3><a href="vr-snowboard.html">A Comparison between Vibrotactile <span class="whole">Error-correction</span> Feedback on Upper and Lower Body in the VR Snowboard Balancing Task</a></h3>
-      <p class="authors">Jaewan Lim, Jiyoung Park, <b>Dohoon Kwak</b>, Yongjae Yoo</p>
-      <p class="gist">A vibration can tell you that you are losing your balance on a virtual snowboard. In our first results, it helped people more on the torso than at the ankles.</p>
-      <p class="links">
-        <a class="main" href="vr-snowboard.html" aria-label="Read more about the VR snowboard study">Read more</a>
-        <a href="https://doi.org/10.1145/3641825.3689509">DOI</a>
-      </p>
+      <a class="thumb" href="vr-snowboard.html" tabindex="-1" aria-hidden="true"><img src="images/thumb-snowboard.svg" width="220" height="138" alt=""></a>
+      <div>
+        <h3><a href="vr-snowboard.html">A Comparison between Vibrotactile Error-correction Feedback on Upper and Lower Body in the VR Snowboard Balancing Task</a></h3>
+        <p class="authors">Jaewan Lim, Jiyoung Park, <b>Dohoon Kwak</b>, Yongjae Yoo</p>
+        <p class="venue"><b>VRST 2024</b> Poster</p>
+        <p class="links">
+          <a href="vr-snowboard.html">Project page</a>
+          <a href="https://doi.org/10.1145/3641825.3689509">DOI</a>
+        </p>
+      </div>
     </article>
   </section>
 </main>
 
-<footer>
-  <a href="mailto:dohoonkwak@hanyang.ac.kr">dohoonkwak@hanyang.ac.kr</a>
-</footer>
-
-</div>
+<footer>© 2026 Dohoon Kwak</footer>
 </body>
 </html>
